@@ -1,0 +1,89 @@
+version: '3.8'
+
+services:
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: devicefleet-sqlserver
+    environment:
+      - ACCEPT_EULA=Y
+      - SA_PASSWORD=DeviceFleet@2026!
+      - MSSQL_PID=Developer
+    ports:
+      - "1433:1433"
+    volumes:
+      - sqlserver-data:/var/opt/mssql
+    networks:
+      - devicefleet-network
+
+  redis:
+    image: redis:7-alpine
+    container_name: devicefleet-redis
+    command: redis-server --requirepass DeviceFleet@2026!
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis-data:/data
+    networks:
+      - devicefleet-network
+
+  rabbitmq:
+    image: rabbitmq:3-management-alpine
+    container_name: devicefleet-rabbitmq
+    environment:
+      - RABBITMQ_DEFAULT_USER=devicefleet
+      - RABBITMQ_DEFAULT_PASS=DeviceFleet@2026!
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    volumes:
+      - rabbitmq-data:/var/lib/rabbitmq
+    networks:
+      - devicefleet-network
+
+  api:
+    build:
+      context: .
+      dockerfile: src/API/DeviceFleet.API/Dockerfile
+    container_name: devicefleet-api
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ASPNETCORE_URLS=https://+:7001;http://+:5000
+      - ConnectionStrings__DefaultConnection=Server=sqlserver;Database=DeviceFleet;User Id=sa;Password=DeviceFleet@2026!;TrustServerCertificate=True;
+      - Redis__ConnectionString=devicefleet-redis:6379,password=DeviceFleet@2026!
+      - RabbitMQ__Host=rabbitmq
+      - RabbitMQ__Username=devicefleet
+      - RabbitMQ__Password=DeviceFleet@2026!
+    ports:
+      - "5000:5000"
+      - "7001:7001"
+    depends_on:
+      - sqlserver
+      - redis
+      - rabbitmq
+    networks:
+      - devicefleet-network
+    volumes:
+      - ~/.aspnet/https:/https:ro
+
+  web:
+    build:
+      context: .
+      dockerfile: src/Web/DeviceFleet.Web/Dockerfile
+    container_name: devicefleet-web
+    ports:
+      - "4200:80"
+    depends_on:
+      - api
+    networks:
+      - devicefleet-network
+    environment:
+      - API_URL=https://api:7001
+
+networks:
+  devicefleet-network:
+    driver: bridge
+
+volumes:
+  sqlserver-data:
+  redis-data:
+  rabbitmq-data:

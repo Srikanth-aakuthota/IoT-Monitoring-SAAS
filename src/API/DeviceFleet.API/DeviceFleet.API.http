@@ -1,0 +1,6 @@
+@DeviceFleet.API_HostAddress = http://localhost:5193
+
+GET {{DeviceFleet.API_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
