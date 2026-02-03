@@ -159,4 +159,16 @@ public class DeviceService : IDeviceService
         await _context.SaveChangesAsync();
         return true;
     }
+
+    public async Task<int> GetDeviceCountAsync()
+    {
+        return await _context.Devices.CountAsync();
+    }
+
+    public async Task<int> GetDeviceCountByStatusAsync(string status)
+    {
+        if (!Enum.TryParse<DeviceStatus>(status, true, out var parsedStatus))
+            return 0;
+        return await _context.Devices.CountAsync(d => d.Status == parsedStatus);
+    }
 }

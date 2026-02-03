@@ -20,6 +20,8 @@ public interface IDeviceService
     Task<bool> DeleteDeviceAsync(Guid id, Guid organizationId);
     Task<bool> UpdateDeviceStatusAsync(Guid deviceId, DeviceStatus status);
     Task<bool> UpdateHeartbeatAsync(string deviceId);
+    Task<int> GetDeviceCountAsync();
+    Task<int> GetDeviceCountByStatusAsync(string status);
 }
 
 public interface ITelemetryService
@@ -34,6 +36,7 @@ public interface IAlertService
     Task<AlertDto?> GetAlertByIdAsync(Guid id, Guid organizationId);
     Task<bool> AcknowledgeAlertAsync(Guid id, Guid organizationId, string acknowledgedBy);
     Task<bool> CreateAlertAsync(Guid deviceId, AlertSeverity severity, string message);
+    Task<IEnumerable<AlertDto>> GetRecentAlertsAsync(int count);
 }
 
 public interface IJwtService

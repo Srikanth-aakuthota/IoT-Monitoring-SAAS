@@ -290,9 +290,8 @@ ApplicationInsights__InstrumentationKey=<appinsights-key>
 
 This project is licensed under the MIT License - see [LICENSE](LICENSE) file for details.
 
-## 🎯 Resume Highlights
+## 🎯  **Key Achievements to Highlight:**
 
-**Key Achievements to Highlight:**
 - Designed and implemented scalable multi-tenant SaaS platform for IoT device monitoring
 - Built real-time telemetry streaming using SignalR handling 10,000+ concurrent connections
 - Implemented event-driven architecture with Azure Service Bus for reliable message processing
@@ -300,7 +299,7 @@ This project is licensed under the MIT License - see [LICENSE](LICENSE) file for
 - Deployed containerized microservices to Azure with automated CI/CD pipelines
 - Established comprehensive monitoring with Application Insights and distributed tracing
 
-**Technical Skills Demonstrated:**
+**Technical Skills**
 - ✅ Clean Architecture & Domain-Driven Design
 - ✅ Multi-tenant SaaS design patterns
 - ✅ Real-time web applications (SignalR/WebSockets)
